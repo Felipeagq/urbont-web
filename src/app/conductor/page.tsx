@@ -36,7 +36,7 @@ import {
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useRouter } from "next/navigation";
-import { DOCS_DEF, DOC_CATEGORIES, isFutureDate, tomorrowYmd } from "@/lib/driver-documents";
+import { DOCS_DEF, DOC_CATEGORIES, fetchDocsFase1, isFutureDate, tomorrowYmd, type DocDef } from "@/lib/driver-documents";
 
 /* ─── Zod schemas per step ─── */
 const step1Schema = z.object({
@@ -138,11 +138,12 @@ async function uploadAllDocuments(
   files: Record<string, File | null>,
   expiries: Record<string, string>,
   onProgress: (n: number) => void,
+  docs: readonly DocDef[] = DOCS_DEF,
 ): Promise<string[]> {
   const failed: string[] = [];
   let done = 0;
 
-  for (const doc of DOCS_DEF) {
+  for (const doc of docs) {
     const file = files[doc.key];
     if (!file) {
       failed.push(doc.label);
@@ -291,11 +292,30 @@ export default function DriverSignup() {
   const [step, setStep] = React.useState(0);
   const [direction, setDirection] = React.useState(1);
   const [formData, setFormData] = React.useState<Partial<Step1 & Step2 & Step3 & Step4>>({});
-  // Derivado de DOCS_DEF: añadir o quitar un documento allí basta, y el contador
-  // `length === DOCS_DEF.length` sigue siendo correcto porque no hay claves de más.
+  /**
+   * Los documentos que se piden al darse de alta: los de la fase 1 del catálogo
+   * del panel. `DOCS_DEF` es el respaldo mientras llega la respuesta, y también
+   * si el API no contesta. Antes esta lista vivía escrita aquí, así que el panel
+   * podía desactivar un documento y la web lo seguía pidiendo.
+   */
+  const [docsPedidos, setDocsPedidos] = React.useState<readonly DocDef[]>(DOCS_DEF);
+  /** Cuántos documentos quedan para la segunda tanda. 0 = se piden todos ahora. */
+  const [docsDespues, setDocsDespues] = React.useState(0);
+  React.useEffect(() => {
+    const ac = new AbortController();
+    fetchDocsFase1(ac.signal).then((r) => {
+      if (!r) return;
+      setDocsPedidos(r.docs);
+      setDocsDespues(r.despues);
+    });
+    return () => ac.abort();
+  }, []);
+
   const [docFiles, setDocFiles] = React.useState<Record<string, File | null>>(() =>
     Object.fromEntries(DOCS_DEF.map((d) => [d.key, null])),
   );
+  /** De los que se le piden ahora: cuántos lleva. Los demás no cuentan. */
+  const subidosDeLosPedidos = docsPedidos.filter((d) => docFiles[d.key]).length;
   const [docErrors, setDocErrors] = React.useState<Record<string, string>>({});
   /** Fecha de vencimiento por doc_key, sólo para los documentos que vencen. */
   const [docExpiry, setDocExpiry] = React.useState<Record<string, string>>({});
@@ -361,7 +381,7 @@ export default function DriverSignup() {
   const onStep4 = form4.handleSubmit(async (data) => {
     // Validate every required doc
     const docErrs: Record<string, string> = {};
-    for (const doc of DOCS_DEF) {
+    for (const doc of docsPedidos) {
       if (!docFiles[doc.key]) docErrs[doc.key] = `${doc.label} is required`;
       else if (doc.expires && !isFutureDate(docExpiry[doc.key])) {
         docErrs[doc.key] = docExpiry[doc.key]
@@ -411,7 +431,7 @@ export default function DriverSignup() {
 
       // 2. Con el token, cada archivo pide su URL firmada y se sube a Storage.
       if (payload.upload_token) {
-        const failed = await uploadAllDocuments(payload.upload_token, docFiles, docExpiry, setUploadedCount);
+        const failed = await uploadAllDocuments(payload.upload_token, docFiles, docExpiry, setUploadedCount, docsPedidos);
         if (failed.length > 0) {
           setSubmitNote(
             `Your application was received, but ${failed.length} document(s) could not be uploaded: ` +
@@ -882,18 +902,27 @@ export default function DriverSignup() {
                     <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">Step 4 of 4</span>
                     <h1 className="text-3xl font-extrabold text-gray-900 mb-2 tracking-tight">Upload your documents</h1>
                     <p className="text-gray-500">Upload each required document below. Accepted formats: JPG, PNG, PDF. Review takes 1–2 business days.</p>
+                    {docsDespues > 0 && (
+                      <div className="mt-4 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3">
+                        <p className="text-xs font-bold uppercase tracking-wider text-primary">Step 1 of 2</p>
+                        <p className="text-sm text-gray-600 mt-1">
+                          These are the documents we need to get started. Once we approve them we will email you,
+                          and you will upload the remaining {docsDespues} from the URBONT driver app.
+                        </p>
+                      </div>
+                    )}
                   </div>
 
                   <form onSubmit={onStep4} className="space-y-4">
                     {/* ── Counter badge ── */}
                     <div className="flex items-center justify-between mb-2">
-                      <p className="text-sm text-gray-500">Upload all {DOCS_DEF.length} required documents. Accepted: JPG, PNG, PDF · Max 10 MB each.</p>
+                      <p className="text-sm text-gray-500">Upload all {docsPedidos.length} required documents. Accepted: JPG, PNG, PDF · Max 10 MB each.</p>
                       <span className={`text-sm font-bold px-3 py-1 rounded-full ${
-                        Object.values(docFiles).filter(Boolean).length === DOCS_DEF.length
+                        subidosDeLosPedidos === docsPedidos.length
                           ? "bg-emerald-100 text-emerald-700"
                           : "bg-slate-100 text-slate-500"
                       }`}>
-                        {Object.values(docFiles).filter(Boolean).length}/{DOCS_DEF.length}
+                        {subidosDeLosPedidos}/{docsPedidos.length}
                       </span>
                     </div>
 
@@ -905,7 +934,7 @@ export default function DriverSignup() {
 
                     {/* ── docs grouped by category ── */}
                     {DOC_CATEGORIES.map((category) => {
-                      const docs = DOCS_DEF.filter((d) => d.category === category);
+                      const docs = docsPedidos.filter((d) => d.category === category);
                       return (
                         <div key={category} className="space-y-3">
                           <div className="flex items-center gap-2 pt-2">
@@ -969,7 +998,7 @@ export default function DriverSignup() {
                         data-testid="button-submit"
                       >
                         {submitting ? (
-                          <>Uploading documents… {uploadedCount}/{DOCS_DEF.length}</>
+                          <>Uploading documents… {uploadedCount}/{docsPedidos.length}</>
                         ) : (
                           <>Submit application <ChevronRight size={18} className="ml-1" /></>
                         )}

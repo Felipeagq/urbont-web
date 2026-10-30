@@ -55,6 +55,67 @@ export const DOCS_DEF: readonly DocDef[] = [
 
 const DOC_KEYS = new Set(DOCS_DEF.map((d) => d.key));
 
+/**
+ * El alta del conductor va en dos fases: primero lo esencial y, cuando un
+ * administrador lo aprueba, el resto. Qué documento va en cada fase lo decide
+ * el panel, así que la lista de abajo es solo el respaldo de cuando el API no
+ * responde: ahí se piden todos de una vez, como antes.
+ */
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.urbont.com";
+
+/** Lo que responde `GET /api/chauffeur/required-docs`. */
+interface DocDelServidor {
+  key?: unknown;
+  label?: unknown;
+  category?: unknown;
+  hint?: unknown;
+  expires?: unknown;
+  phase?: unknown;
+}
+
+const texto = (v: unknown, pordefecto = ""): string =>
+  typeof v === "string" && v.trim() ? v.trim() : pordefecto;
+
+export interface DocsDelAlta {
+  /** Lo que se le pide ahora: la fase 1. */
+  docs: DocDef[];
+  /** Cuántos quedan para después, cuando le aprueben estos. */
+  despues: number;
+}
+
+/**
+ * Los documentos que se le piden a quien se da de alta hoy: los de la fase 1
+ * del catálogo del panel. Devuelve `null` si el API no contesta o contesta algo
+ * que no se entiende, y quien llama se queda con `DOCS_DEF`.
+ */
+export async function fetchDocsFase1(signal?: AbortSignal): Promise<DocsDelAlta | null> {
+  try {
+    const res = await fetch(`${API_URL}/api/chauffeur/required-docs`, { signal, cache: "no-store" });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { docs?: DocDelServidor[] };
+    if (!Array.isArray(data.docs) || data.docs.length === 0) return null;
+
+    const fase1 = data.docs
+      .filter((d) => Number(d.phase) !== 2)
+      .map((d) => ({
+        key: texto(d.key),
+        label: texto(d.label, texto(d.key)),
+        hint: texto(d.hint),
+        // La categoría tiene que ser una de las que pinta la pantalla; si el
+        // panel inventa una nueva, cae en la última en vez de desaparecer.
+        category: (DOC_CATEGORIES as readonly string[]).includes(texto(d.category))
+          ? (texto(d.category) as DocCategory)
+          : "Legal & Compliance",
+        expires: d.expires === true,
+      }))
+      .filter((d) => d.key);
+
+    return fase1.length > 0 ? { docs: fase1, despues: data.docs.length - fase1.length } : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Bucket público donde ya viven los documentos existentes. */
 export const DOCS_BUCKET = "chauffeur-docs";
 
