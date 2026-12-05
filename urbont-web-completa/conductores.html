@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urbont · Conductores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<script>try{if(localStorage.getItem('urbont-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="conductores" data-title-es="Urbont · Conductores" data-title-en="Urbont · Drivers">
+<main>
+  <section class="phead">
+    <div class="wrap phead-in">
+      <div class="phead-l">
+        <span class="ey enter" data-en="For Drivers">Para Conductores</span>
+        <h1 class="h1 enter" style="font-size: clamp(42px, 5.4vw, 80px);"><span data-en="Earn money">Gana dinero</span> <span class="g" data-en="on your schedule">a tu ritmo</span></h1>
+        <p class="lead enter" data-en="You decide when and where to drive. Be your own boss, set your own hours and earn income with the most competitive commission on the market.">Tú decides cuándo y dónde manejar. Sé tu propio jefe, establece tus horarios y genera ingresos con la comisión más competitiva del mercado.</p>
+        <ul class="chk pills enter">
+          <li data-en="Fair and transparent commissions">Comisiones justas y transparentes</li>
+          <li data-en="Guaranteed weekly payouts">Pagos semanales garantizados</li>
+          <li data-en="24/7 technical support">Soporte técnico 24/7</li>
+          <li data-en="High-demand bonuses">Bonos por alta demanda</li>
+          <li data-en="No minimum weekly hours">Sin mínimo de horas por semana</li>
+          <li data-en="Accident insurance included">Seguro de accidentes incluido</li>
+        </ul>
+        <div class="cta-row enter" style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a class="btn btn-gold" href="registro.html?rol=driver"><span data-en="Sign up to drive">Regístrate para conducir</span></a>
+          <a class="btn btn-line" href="#calculadora"><span data-en="How much can you earn?">¿Cuánto puedes ganar?</span></a>
+        </div>
+      </div>
+      <div class="ph" data-rv="clip" style="min-height: clamp(380px, 38vw, 540px);">
+        <video src="https://urbont.com/video/video_intro_outro.mp4" poster="assets/banco-de-fotos/11_chofer-volante/urbont_chofer-volante_01_pexels-8425403.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Conductor Urbont junto a su vehículo"></video>
+        <div class="glass float" style="position: absolute; left: 16px; top: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px;">
+          <span class="small" data-en="Today's earnings" style="color: var(--soft);">Ingresos hoy</span>
+          <b style="font-size: 32px; letter-spacing: -0.04em; line-height: 1.1;">$1,250</b>
+          <span data-en="+18% vs. yesterday" style="font-size: 13px; color: var(--green); font-weight: 700;">+18% vs. ayer</span>
+        </div>
+        <div style="position: absolute; left: 16px; right: 16px; bottom: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+          <div class="glass" style="padding: 14px 16px;"><b style="display: block; font-size: 24px;">4.95</b><span class="small" data-en="Average rating" style="color: var(--soft);">Calificación promedio</span></div>
+          <div class="glass" style="padding: 14px 16px;"><b style="display: block; font-size: 24px;">1,842</b><span class="small" data-en="Trips" style="color: var(--soft);">Viajes</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="calculadora" style="scroll-margin-top: 90px;">
+    <div class="wrap">
+      <div class="head" data-rv>
+        <div>
+          <span class="ey" data-en="Earnings Calculator">Calculadora de ingresos</span>
+          <h2 class="h2"><span data-en="How much can">¿Cuánto puedes</span> <span class="g" data-en="you earn?">ganar?</span></h2>
+        </div>
+        <p class="lead" data-en="Adjust your availability and see your real earning potential with Urbont vs the competition.">Ajusta tu disponibilidad y ve el potencial real de ingresos con Urbont frente a la competencia.</p>
+      </div>
+      <div class="card calc" data-rv>
+        <div>
+          <div class="range">
+            <div class="top"><label for="c-d" data-en="Days per week">Días por semana</label><output id="c-do">6 días</output></div>
+            <input id="c-d" type="range" min="1" max="7" step="1" value="6">
+            <div class="lim"><span>1</span><span>7</span></div>
+          </div>
+          <span class="ey" data-en="Calculation assumptions">Supuestos del cálculo</span>
+          <div class="assum">
+            <div><span data-en="Avg fare per trip">Tarifa promedio por viaje</span><b>$32</b></div>
+            <div><span data-en="Trips per day">Viajes por día</span><b>25</b></div>
+            <div><span data-en="Urbont commission">Comisión Urbont</span><b class="g">15%</b></div>
+            <div><span data-en="Competitor commission">Comisión competencia</span><b>25%</b></div>
+          </div>
+        </div>
+        <div class="calc-r">
+          <img src="assets/1_Logo-completo/URBONT_logo-completo_blanco.png" alt="Urbont" style="height: 15px; width: auto; align-self: flex-start;">
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <span class="small" data-en="Estimated weekly earnings" style="color: var(--soft);">Ganancia semanal estimada</span>
+            <b id="c-week" style="font-size: clamp(52px, 5.6vw, 80px); letter-spacing: -0.05em; line-height: 1; color: var(--gold);">$4,080</b>
+            <span class="small" style="color: var(--soft);"><span data-en="approx.">aprox.</span> <span id="c-month">$17,680</span> <span data-en="/ month · commission 15%">/ mes · comisión del 15%</span></span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+            <div class="kpi"><span class="small" data-en="Other platforms (25%) / week" style="font-size: 12px;">Otras plataformas (25%) / semana</span><b id="c-comp" style="font-size: 22px;">$3,600</b></div>
+            <div class="kpi" style="background: rgba(91,214,154,0.1); border-color: rgba(91,214,154,0.35);"><span class="small" data-en="Weekly difference" style="font-size: 12px;">Diferencia semanal</span><b id="c-diff" style="font-size: 22px; color: var(--green);">+$480</b></div>
+          </div>
+          <p id="c-note" class="small" style="color: var(--soft);">Con Urbont ganas $480 más por semana — $24,960 más al año</p>
+          <a class="btn btn-gold" href="registro.html?rol=driver" style="align-self: flex-start;"><span data-en="Start earning with Urbont">Empieza a ganar con Urbont</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-t">
+    <div class="wrap">
+      <div class="head" data-rv>
+        <div>
+          <span class="ey" data-en="Join our team">Únete al equipo</span>
+          <h2 class="h2"><span data-en="Which role">¿Cuál rol</span> <span class="g" data-en="fits you?">es para ti?</span></h2>
+        </div>
+        <p class="lead" data-en="Two ways to work with Urbont. Both are independent roles with flexible schedules and real earning potential.">Dos formas de trabajar con Urbont. Ambos son roles independientes con horarios flexibles y potencial de ingresos real.</p>
+      </div>
+      <div class="roles">
+        <article class="card" data-rv>
+          <span class="ey" data-en="To earn on the road">Para ganar en la carretera</span>
+          <h3 class="h2" data-en="Driver">Conductor</h3>
+          <p class="small" data-en="Drive with your own vehicle and earn at your pace taking passengers to their destination." style="font-size: 15px;">Maneja con tu propio vehículo y gana a tu ritmo llevando pasajeros a su destino.</p>
+          <ul class="chk">
+            <li data-en="Only 15% commission — lowest in the market">Solo 15% de comisión — la más baja del mercado</li>
+            <li data-en="Earn per trip plus peak-hour bonuses">Gana por viaje más bonos en horas pico</li>
+            <li data-en="100% flexible schedule, no minimums">Horario 100% flexible, sin mínimos</li>
+            <li data-en="Accident insurance included on every trip">Seguro de accidente incluido en cada viaje</li>
+          </ul>
+          <a class="btn btn-white" href="registro.html?rol=driver" style="margin-top: auto; align-self: flex-start;"><span data-en="Become a driver">Conviértete en conductor</span></a>
+        </article>
+        <span class="vs">vs</span>
+        <article data-rv style="--d: 120ms; background: var(--gold); color: #0A0F14;">
+          <span class="ey" data-en="To connect people" style="color: #3A2E14;">Para conectar personas</span>
+          <h3 class="h2">Valet Front Desk</h3>
+          <p class="small" data-en="Work at premium venues and get Urbont drivers for guests instantly — you're the human link." style="font-size: 15px; color: #2A2110;">Trabaja en establecimientos premium y consigue conductores Urbont para los huéspedes al instante — eres el enlace humano.</p>
+          <ul class="chk dark">
+            <li data-en="Stable shifts at hotels, restaurants &amp; events">Turnos estables en hoteles, restaurantes y eventos</li>
+            <li data-en="Full training provided by Urbont">Capacitación completa incluida por Urbont</li>
+            <li data-en="Welcome bonus of up to $300">Bono de bienvenida de hasta $300</li>
+            <li data-en="Clear growth path within the Urbont network">Crecimiento claro dentro de la red Urbont</li>
+          </ul>
+          <a class="btn btn-dark" href="registro.html?rol=valet" style="margin-top: auto; align-self: flex-start;"><span data-en="Become a Valet agent">Quiero ser agente Valet</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="site.js"></script>
+</body>
+</html>

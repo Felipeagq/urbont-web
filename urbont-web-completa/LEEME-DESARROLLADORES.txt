@@ -1,0 +1,55 @@
+URBONT - Sitio web (Propuesta B)
+================================
+
+Sitio estático: HTML + CSS + JavaScript puro. Sin frameworks, sin build, sin dependencias.
+Basta con publicar el contenido de esta carpeta tal cual (la estructura de carpetas debe conservarse).
+
+ESTRUCTURA
+- index.html ........... Inicio
+- pasajeros.html ....... Pasajeros y servicios (#servicios)
+- conductores.html ..... Conductores, calculadora (#calculadora)
+- empresas.html ........ Urbont Business y Valet (#valet)
+- seguridad.html ....... Seguridad
+- ciudades.html ........ Cobertura y lista de espera
+- ayuda.html ........... Preguntas frecuentes (#q-conductor)
+- registro.html ........ Formulario de registro (acepta ?rol=rider|driver|valet|biz)
+- site.css ............. Estilos de todo el sitio
+- site.js .............. Inyecta menú, pie de página, bloque de descarga y botones de tiendas;
+                         idioma ES/EN, pestañas de vehículos, calculadora, formularios y animaciones.
+                         IMPORTANTE: sin este archivo la página se ve sin menú ni pie.
+- assets/ .............. Logo y fotos (las rutas en el código apuntan a assets/...)
+- vercel.json .......... Configuración opcional para Vercel (URLs limpias)
+
+PUBLICAR EN VERCEL
+Subir esta carpeta completa (con assets/ y site.js) a un repositorio y luego importarlo en Vercel
+con Framework Preset "Other", Root Directory "./", sin comando de build.
+Funciona igual en cualquier hosting estático (Netlify, cPanel, S3, etc.).
+
+PENDIENTE DE CONECTAR (el sitio es informativo, sin backend)
+1. Botones de App Store y Google Play: hoy apuntan a "#". Reemplazar por los links reales
+   en site.js, función stores().
+2. Formulario de registro (registro.html, #reg-form) y lista de espera (ciudades.html, #waitlist):
+   validan en el navegador y muestran un mensaje, pero NO envían datos. Conectarlos al
+   backend/CRM que se use (en site.js, secciones "Registro por rol" y "Lista de espera").
+3. Enlaces legales del pie (Términos, Privacidad) apuntan a "#".
+
+IDIOMA
+Cada texto traducible tiene su versión en inglés en el atributo data-en="...".
+El idioma elegido se guarda en localStorage ("urbont-lang").
+
+TEMA CLARO / OSCURO
+El tema principal es claro. El botón de luna/sol del menú activa el modo oscuro
+(atributo data-theme="dark" en <html>, guardado en localStorage "urbont-theme").
+Los colores de ambos temas están como variables al inicio de site.css.
+
+VIDEO (conductores.html)
+El encabezado de Conductores usa el video de la web actual:
+https://urbont.com/video/video_intro_outro.mp4
+Se recomienda alojar ese video junto al sitio y cambiar la ruta del <video>.
+
+CALCULADORA (conductores.html)
+Supuestos: tarifa promedio $32, 25 viajes por día, comisión Urbont 15%, competencia 25%.
+Solo se elige días por semana (sin horas). Con 6 días: aprox. $4,080 por semana. Los valores están en site.js, sección "Calculadora".
+
+Contenido de textos tomado de urbont.com (sin cambios).
+Fotos: Pexels (licencia libre).

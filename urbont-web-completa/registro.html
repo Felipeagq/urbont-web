@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urbont · Regístrate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<script>try{if(localStorage.getItem('urbont-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="registro" data-title-es="Urbont · Regístrate" data-title-en="Urbont · Sign up">
+<main>
+  <section class="phead sec" style="padding-top: 130px; position: relative;">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(60% 50% at 85% 10%, rgba(210,174,106,0.16), transparent 70%), radial-gradient(50% 60% at 0% 100%, rgba(143,176,204,0.12), transparent 70%); pointer-events: none;"></div>
+    <div class="wrap grid split" style="position: relative; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 4vw, 64px); align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <h1 class="h1 enter" data-en="Sign up" style="font-size: clamp(44px, 5.4vw, 80px);">Regístrate</h1>
+        <div class="enter" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--soft);">
+          <a href="mailto:contact@urbont.com">contact@urbont.com</a>
+          <a href="tel:+18666407712">+1 (866) 640-7712</a>
+          <a href="https://wa.me/15616632691" target="_blank" rel="noopener">WhatsApp +1 (561) 663-2691</a>
+        </div>
+        <div class="enter"><div data-stores=""></div></div>
+      </div>
+
+      <form id="reg-form" class="form enter" novalidate>
+        <div class="rtabs" role="tablist" aria-label="Registro">
+          <button type="button" role="tab" data-role="rider" data-en="Passenger">Pasajero</button>
+          <button type="button" role="tab" data-role="driver" data-en="Driver">Conductor</button>
+          <button type="button" role="tab" data-role="valet">Valet Front Desk</button>
+          <button type="button" role="tab" data-role="biz" data-en="Business">Empresas</button>
+        </div>
+        <fieldset class="fields">
+          <div class="field"><label for="r-name" data-en="Full name">Nombre completo</label><input id="r-name" name="nombre" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="r-email" data-en="Email">Correo electrónico</label><input id="r-email" name="correo" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="r-phone" data-en="Phone">Teléfono</label><input id="r-phone" name="telefono" type="tel" autocomplete="tel" required></div>
+          <div class="field"><label for="r-city" data-en="City">Ciudad</label>
+            <select id="r-city" name="ciudad" required>
+              <option value="" data-en="Select…">Selecciona…</option>
+              <option>Miami</option><option>Orlando</option><option>Fort Lauderdale</option><option>Tampa</option><option>Atlanta</option><option>Houston</option><option>Dallas</option><option>Chicago</option><option>New York</option><option>Los Angeles</option>
+            </select>
+          </div>
+        </fieldset>
+        <fieldset class="fields" data-role-only="rider">
+          <div class="field full"><label for="r-svc" data-en="Service">Servicio</label>
+            <select id="r-svc" name="servicio" required>
+              <option value="" data-en="Select…">Selecciona…</option>
+              <option>Urbont Go</option><option>Urbont Premium</option><option>Urbont Pool</option><option>Urbont SUV</option>
+            </select>
+          </div>
+        </fieldset>
+        <fieldset class="fields" data-role-only="driver">
+          <label class="check" style="grid-column: 1 / -1;"><input type="checkbox" name="documentos" required><span data-en="License, registration, insurance">Licencia, registro, seguro</span></label>
+        </fieldset>
+        <fieldset class="fields" data-role-only="valet">
+          <div class="field full"><label for="v-place" data-en="Where?">¿Dónde?</label>
+            <select id="v-place" name="lugar" required>
+              <option value="" data-en="Select…">Selecciona…</option>
+              <option value="hoteles" data-en="Hotels">Hoteles</option>
+              <option value="restaurantes" data-en="Restaurants">Restaurantes</option>
+              <option value="eventos" data-en="Event centers">Centros de eventos</option>
+              <option value="corporativos" data-en="Corporate buildings">Edificios corporativos</option>
+            </select>
+          </div>
+        </fieldset>
+        <fieldset class="fields" data-role-only="biz">
+          <div class="field"><label for="e-company" data-en="Company">Empresa</label><input id="e-company" name="empresa" type="text" autocomplete="organization" required></div>
+          <div class="field"><label for="e-need" data-en="Service">Servicio</label>
+            <select id="e-need" name="servicio_empresa" required>
+              <option value="" data-en="Select…">Selecciona…</option>
+              <option>Urbont Business</option><option>Urbont Valet</option>
+            </select>
+          </div>
+        </fieldset>
+        <label class="check"><input type="checkbox" name="consentimiento" required><span><span data-en="I accept the">Acepto los</span> <a href="#" data-en="Terms of service">Términos de servicio</a> <span data-en="and the">y la</span> <a href="#" data-en="Privacy policy">Privacidad</a>.</span></label>
+        <button type="submit" class="btn" style="height: 58px; background: var(--navy); color: #FFFFFF;"><span data-en="Sign up">Regístrate</span><span style="width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #0A0F14; display: inline-flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <span id="reg-err" hidden role="alert" data-en="Please check the highlighted fields." style="font-size: 14px; color: #C2353A; font-weight: 700;">Revisa los campos marcados.</span>
+        <span id="reg-ok" hidden role="status" data-en="Thank you. On the live site your details will reach the Urbont team." style="font-size: 14px; color: #157A4D; font-weight: 700;">Gracias. En la web real tus datos llegarán al equipo de Urbont.</span>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

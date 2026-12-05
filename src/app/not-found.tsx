@@ -43,7 +43,7 @@ export default function NotFound() {
                 Back to home
               </Button>
             </a>
-            <a href="/#servicios">
+            <a href="/pasajeros#servicios">
               <Button variant="outline" className="h-12 px-8 font-semibold rounded-xl border-gray-200 text-gray-700 hover:border-primary hover:text-primary">
                 Explore services
               </Button>
