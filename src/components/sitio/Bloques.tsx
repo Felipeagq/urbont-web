@@ -3,9 +3,9 @@
 import React from "react";
 import { useIdioma } from "./idioma";
 
-/* Enlaces de las tiendas: pendientes. Al rellenarlos funcionan en toda la landing. */
+/* Enlaces de las tiendas, para toda la landing. App Store: pendiente. */
 const APP_STORE_URL = "";
-const PLAY_STORE_URL = "";
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.urbont.app";
 
 const ICONO = "/sitio/4_Icono-app/urbont_icono-app_192.png";
 

@@ -180,7 +180,7 @@ export default function Dashboard() {
               App Store <ArrowRight className="h-3.5 w-3.5" />
             </a>
             <a
-              href="https://play.google.com/store/apps/details?id=com.urbont"
+              href="https://play.google.com/store/apps/details?id=com.urbont.app"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-900 text-white text-sm font-semibold hover:bg-gray-700 transition-colors"
