@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -48,17 +49,20 @@ export function Providers({ children }: { children: React.ReactNode }) {
   // Dentro del estado para que cada sesión tenga su propio cliente y no se
   // comparta caché entre peticiones durante el render en servidor.
   const [queryClient] = useState(() => new QueryClient());
+  // Academy se abre también dentro de la app: ahí sobran el desplazamiento suave de Lenis, el
+  // foco del cursor, el botón de subir y la burbuja de soporte (el pie de Academy ya trae el contacto).
+  const enAcademy = (usePathname() ?? "").startsWith("/academy");
 
   return (
     <LanguageProvider>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <TooltipProvider>
-            <SmoothScroll />
-            <CursorSpotlight />
+            {!enAcademy && <SmoothScroll />}
+            {!enAcademy && <CursorSpotlight />}
             {children}
-            <ScrollToTop />
-            <SupportChat />
+            {!enAcademy && <ScrollToTop />}
+            {!enAcademy && <SupportChat />}
             <Toaster />
           </TooltipProvider>
         </AuthProvider>

@@ -15,6 +15,7 @@ const ENLACES: Array<[ruta: string, es: string, en: string]> = [
   ["/empresas", "Empresas", "Business"],
   ["/seguridad", "Seguridad", "Safety"],
   ["/ciudades", "Ciudades", "Cities"],
+  ["/academy", "Academy", "Academy"],
 ];
 
 function Cabecera({ ruta }: { ruta: string }) {
@@ -137,6 +138,7 @@ function Pie() {
           <nav aria-label={t("Soporte", "Support")}>
             <span>{t("Soporte", "Support")}</span>
             <a href="/ayuda">{t("Centro de ayuda", "Help center")}</a>
+            <a href="/academy">Academy</a>
             <a href="/seguridad">{t("Seguridad", "Safety")}</a>
             <a href="/terms">{t("Términos de servicio", "Terms of service")}</a>
             <a href="/privacy">{t("Privacidad", "Privacy")}</a>
