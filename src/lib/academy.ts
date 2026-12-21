@@ -67,7 +67,9 @@ export const AJUSTES_POR_DEFECTO: Ajustes = {
 
 // ── Lectura desde el servidor ───────────────────────────────────────────────
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.urbont.com";
+// Sin barras finales: en Amplify la variable puede venir como "https://api.urbont.com/" y
+// la doble barra ("//api/academy") da 404 en el API.
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "https://api.urbont.com").replace(/\/+$/, "");
 
 export type Lectura<T> =
   | { estado: "ok"; datos: T }
