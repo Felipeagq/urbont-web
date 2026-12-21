@@ -7,12 +7,17 @@ import { AJUSTES_POR_DEFECTO, leerInicio } from "@/lib/academy";
 const sora = Sora({ subsets: ["latin"], weight: ["600"], variable: "--font-academy-h", display: "swap" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-academy-b", display: "swap" });
 
+const DESCRIPCION = "Short guides to deliver, or enjoy, the Urbont experience. Training and resources for valets, chauffeurs and riders.";
+// Imagen propia de Academy para las vistas previas de enlaces; si no, heredaría la del sitio raíz.
+const IMAGEN_SOCIAL = { url: "/academy/academy-og.jpg", width: 1200, height: 630, alt: "Urbont Academy — Every arrival starts here" };
+
 export const metadata: Metadata = {
   title: { default: "Urbont Academy", template: "%s · Urbont Academy" },
-  description: "Short guides to deliver, or enjoy, the Urbont experience. Training and resources for valets, chauffeurs and riders.",
+  description: DESCRIPCION,
   alternates: { canonical: "/academy" },
   icons: { icon: "/academy/urbont_favicon-32.png", apple: "/academy/urbont_apple-touch-icon.png" },
-  openGraph: { type: "website", url: "/academy", siteName: "Urbont", title: "Urbont Academy" },
+  openGraph: { type: "website", url: "/academy", siteName: "Urbont", title: "Urbont Academy", description: DESCRIPCION, images: [IMAGEN_SOCIAL], locale: "en_US" },
+  twitter: { card: "summary_large_image", site: "@urbontapp", title: "Urbont Academy", description: DESCRIPCION, images: [{ url: IMAGEN_SOCIAL.url, alt: IMAGEN_SOCIAL.alt }] },
 };
 
 export const viewport: Viewport = { themeColor: "#0a2238" };
