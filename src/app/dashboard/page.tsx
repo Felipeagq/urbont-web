@@ -172,7 +172,7 @@ export default function Dashboard() {
           </div>
           <div className="flex flex-wrap gap-3">
             <a
-              href="https://apps.apple.com/app/urbont"
+              href="https://apps.apple.com/us/app/urbont-mobile/id6814864866"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-900 text-white text-sm font-semibold hover:bg-gray-700 transition-colors"
