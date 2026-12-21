@@ -449,9 +449,10 @@ html.academy-root.academy-app{scroll-padding-top:140px}
   .academy .hero p.sub{font-size:19px}
   .academy .cut{--cut:96px}
   .academy .home-hero{min-height:min(66svh,600px)}
-  /* La foto se alinea con el contenedor del texto (no se pega al borde derecho de la pantalla)
-     y se desvanece por los lados para no dejar un corte duro. */
-  .academy .home-hero .pic{inset:0 auto 0 50%;width:min(100%,calc(1120px + 2*var(--gut)));height:100%;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%);mask-composite:intersect}
+  /* Foto a todo el ancho, corrida un 10 % a la izquierda: el chofer (al 85 % de la foto) queda
+     dentro del ancho del texto en vez de pegado al borde. El hueco de la derecha se desvanece. */
+  .academy .home-hero .pic{width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 82%,transparent 91%);mask-image:linear-gradient(90deg,#000 0,#000 82%,transparent 91%)}
+  .academy .home-hero .pic img{transform:translateX(-10%)}
   .academy .home-hero .pic::after{background:linear-gradient(180deg,rgba(10,34,56,0) 60%,var(--navy) 100%),linear-gradient(90deg,rgba(10,34,56,.94) 0%,rgba(10,34,56,.6) 36%,rgba(10,34,56,0) 66%)}
   .academy .who{padding-bottom:112px}
   .academy .who h2{font-size:32px;margin-bottom:26px}
