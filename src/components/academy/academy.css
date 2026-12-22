@@ -449,10 +449,11 @@ html.academy-root.academy-app{scroll-padding-top:140px}
   .academy .hero p.sub{font-size:19px}
   .academy .cut{--cut:96px}
   .academy .home-hero{min-height:min(66svh,600px)}
-  /* Foto a todo el ancho, corrida un 10 % a la izquierda: el chofer (al 85 % de la foto) queda
-     dentro del ancho del texto en vez de pegado al borde. El hueco de la derecha se desvanece. */
-  .academy .home-hero .pic{width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 82%,transparent 91%);mask-image:linear-gradient(90deg,#000 0,#000 82%,transparent 91%)}
-  .academy .home-hero .pic img{transform:translateX(-10%)}
+  /* Foto a todo el ancho, corrida un 16 % a la izquierda: el chofer (al 84 % de la foto) queda
+     dentro de la misma columna que el logo y las tarjetas, no pegado al borde de la pantalla. El
+     hueco de la derecha se desvanece antes de que termine la foto, así no se ve su borde. */
+  .academy .home-hero .pic{width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 64%,transparent 82%);mask-image:linear-gradient(90deg,#000 0,#000 64%,transparent 82%)}
+  .academy .home-hero .pic img{transform:translateX(-16%)}
   .academy .home-hero .pic::after{background:linear-gradient(180deg,rgba(10,34,56,0) 60%,var(--navy) 100%),linear-gradient(90deg,rgba(10,34,56,.94) 0%,rgba(10,34,56,.6) 36%,rgba(10,34,56,0) 66%)}
   .academy .who{padding-bottom:112px}
   .academy .who h2{font-size:32px;margin-bottom:26px}
